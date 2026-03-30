@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ar" dir="rtl" id="mainHtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elite Cut | Luxury Barber Shop</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+      id="bootstrapRtl"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+
+    <style>
+      :root {
+        --primary-dark: #1a2a3a; /* أزرق داكن ليلي */
+        --accent-copper: #b87333; /* نحاسي فخم */
+        --light-gray: #f4f7f9;
+        --white: #ffffff;
+        --glass-dark: rgba(26, 42, 58, 0.95);
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background: var(--primary-dark);
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* Navbar Customization */
+      .navbar {
+        padding: 20px 0;
+        transition: 0.4s;
+        z-index: 2000;
+      }
+      .navbar.scrolled {
+        background: var(--primary-dark);
+        padding: 10px 0;
+        border-bottom: 2px solid var(--accent-copper);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff !important;
+        letter-spacing: 1px;
+      }
+      .accent-text {
+        color: var(--accent-copper);
+      }
+
+      .lang-nav {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 4px;
+        border-radius: 4px;
+        display: flex;
+        gap: 5px;
+      }
+      .lang-nav button {
+        background: transparent;
+        border: none;
+        color: #fff;
+        padding: 5px 12px;
+        border-radius: 2px;
+        font-size: 0.75rem;
+        transition: 0.3s;
+        font-weight: bold;
+      }
+      .lang-nav button.active {
+        background: var(--accent-copper);
+        color: #fff;
+      }
+
+      /* Hero Image Slider */
+      .hero-slider {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: -1;
+      }
+      .hero-slider .carousel-inner,
+      .hero-slider .carousel-item {
+        height: 100vh;
+      }
+      .hero-slider img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        filter: brightness(0.35) contrast(1.1);
+        transition: transform 6s ease;
+      }
+      .hero-slider .carousel-item.active img {
+        transform: scale(1.1);
+      }
+
+      /* Main Booking Card */
+      .main-card {
+        background: var(--glass-dark);
+        backdrop-filter: blur(15px);
+        border-radius: 0;
+        border-top: 4px solid var(--accent-copper);
+        margin-top: 130px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      }
+      .booking-side {
+        background: var(--light-gray);
+        color: #222;
+        padding: 45px;
+      }
+
+      /* Typography */
+      .fw-900 {
+        font-weight: 900;
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        line-height: 1.2;
+      }
+
+      /* Buttons & Inputs */
+      .btn-accent {
+        background: var(--accent-copper);
+        color: #fff;
+        font-weight: 700;
+        border: none;
+        padding: 16px;
+        border-radius: 0;
+        width: 100%;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .btn-accent:hover {
+        background: #965a26;
+        color: #fff;
+        transform: translateY(-3px);
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 0;
+        border: 1px solid #ced4da;
+        padding: 12px;
+        font-size: 0.95rem;
+      }
+      .form-control:focus {
+        border-color: var(--accent-copper);
+        box-shadow: none;
+        background: #fff;
+      }
+
+      /* Services Features Section */
+      .features-section {
+        padding: 90px 0;
+        background: var(--white);
+        color: var(--primary-dark);
+      }
+      .feat-item {
+        padding: 25px;
+        transition: 0.3s;
+      }
+      .feat-icon-box {
+        width: 85px;
+        height: 85px;
+        background: var(--primary-dark);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 32px;
+        color: var(--accent-copper);
+        transition: 0.4s;
+        border: 2px solid transparent;
+      }
+      .feat-item:hover .feat-icon-box {
+        background: var(--accent-copper);
+        color: #fff;
+        transform: scale(1.1) rotate(10deg);
+      }
+
+      /* Testimonials */
+      .testi-section {
+        padding: 90px 0;
+        background: #131d28;
+      }
+      .testi-card {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 40px;
+        border: 1px solid rgba(184, 115, 51, 0.15);
+        height: 100%;
+        transition: 0.3s;
+      }
+      .testi-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: var(--accent-copper);
+      }
+
+      /* Floating WhatsApp */
+      .wa-float {
+        position: fixed;
+        bottom: 35px;
+        right: 35px;
+        background: #25d366;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: white;
+        z-index: 3000;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .wa-float:hover {
+        transform: scale(1.1) rotate(15deg);
+        color: #fff;
+      }
+
+      footer {
+        background: #0a1118;
+        border-top: 1px solid rgba(184, 115, 51, 0.2);
+      }
+
+      @media (max-width: 991px) {
+        .main-card {
+          margin-top: 90px;
+        }
+        .booking-side {
+          padding: 30px;
+        }
+        .hero-title {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="#"
+          ><span class="accent-text">ELITE</span> CUT</a
+        >
+        <div class="ms-auto lang-nav">
+          <button onclick="changeLanguage('ar')" id="btn-ar">AR</button>
+          <button onclick="changeLanguage('en')" id="btn-en">EN</button>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      id="heroCarousel"
+      class="carousel slide carousel-fade hero-slider"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-inner">
+        <div class="carousel-item active" data-bs-interval="5000">
+          <img
+            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074"
+            alt="Barber Chair"
+          />
+        </div>
+        <div class="carousel-item" data-bs-interval="5000">
+          <img
+            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070"
+            alt="Barber Tools"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="container pb-5">
+      <div class="row main-card g-0 shadow-lg">
+        <div
+          class="col-lg-7 p-lg-5 p-4 d-flex flex-column justify-content-center"
+        >
+          <span
+            class="accent-text fw-bold mb-2"
+            style="letter-spacing: 3px"
+            data-i18n="tagline"
+            >SINCE 2026</span
+          >
+          <h1 class="display-3 fw-900 mb-4 hero-title" data-i18n="hero_title">
+            أكثر من مجرد حلاقة، <br />إنها فن وتجربة.
+          </h1>
+          <p class="lead opacity-75" data-i18n="hero_desc">
+            استمتع بتجربة العناية الشخصية الفاخرة على يد خبراء الحلاقة في أجواء
+            تمنحك الراحة التي تستحقها.
+          </p>
+        </div>
+
+        <div class="col-lg-5 booking-side">
+          <h3
+            class="fw-bold mb-4"
+            style="color: var(--primary-dark)"
+            data-i18n="form_title"
+          >
+            احجز موعدك الآن
+          </h3>
+          <form id="bookingForm">
+            <div class="mb-3">
+              <label class="small fw-bold opacity-50" data-i18n="label_name"
+                >الاسم</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="u_name"
+                data-i18n="[placeholder]name_placeholder"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="small fw-bold opacity-50" data-i18n="label_phone"
+                >رقم الجوال</label
+              >
+              <input
+                type="tel"
+                class="form-control"
+                id="u_phone"
+                placeholder="05x xxxx xxx"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="small fw-bold opacity-50" data-i18n="label_service"
+                >الخدمة المطلوبة</label
+              >
+              <select class="form-select" id="u_service">
+                <option value="Haircut" data-i18n="s1">حلاقة شعر ملكية</option>
+                <option value="Beard" data-i18n="s2">تهذيب ورسم لحية</option>
+                <option value="Skin Care" data-i18n="s3">
+                  عناية بالبشرة وماسك
+                </option>
+                <option value="Full Package" data-i18n="s4">
+                  الباقة الكاملة (VIP)
+                </option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="small fw-bold opacity-50" data-i18n="label_date"
+                >تاريخ وموعد الحضور</label
+              >
+              <input type="datetime-local" class="form-control" id="u_date" />
+            </div>
+            <button
+              type="button"
+              class="btn btn-accent shadow"
+              id="submitBtn"
+              data-i18n="btn_confirm"
+              onclick="sendToWhatsApp()"
+            >
+              تأكيد الموعد عبر واتساب
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <section class="features-section text-center">
+      <div class="container">
+        <h2 class="fw-900 mb-5 display-5" data-i18n="feat_title">
+          خدماتنا النخبوية
+        </h2>
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="feat-item">
+              <div class="feat-icon-box"><i class="fas fa-cut"></i></div>
+              <h5 class="fw-bold" data-i18n="f_1">قصات عصرية</h5>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="feat-item">
+              <div class="feat-icon-box">
+                <i class="fas fa-hand-sparkles"></i>
+              </div>
+              <h5 class="fw-bold" data-i18n="f_2">تنظيف بشرة</h5>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="feat-item">
+              <div class="feat-icon-box"><i class="fas fa-chair"></i></div>
+              <h5 class="fw-bold" data-i18n="f_3">راحة تامة</h5>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="feat-item">
+              <div class="feat-icon-box"><i class="fas fa-coffee"></i></div>
+              <h5 class="fw-bold" data-i18n="f_4">ضيافة فاخرة</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testi-section">
+      <div class="container text-center">
+        <h2 class="fw-900 mb-5 accent-text" data-i18n="testi_title">
+          ماذا قالوا عنا؟
+        </h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testi-card">
+              <i class="fas fa-quote-left accent-text mb-3 fs-2"></i>
+              <p class="opacity-75 mb-3" data-i18n="t1">
+                أفضل صالون حلاقة في المنطقة، اهتمام بالتفاصيل ونظافة لا تضاهى.
+              </p>
+              <h6 class="fw-bold accent-text">أحمد علي</h6>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testi-card">
+              <i class="fas fa-quote-left accent-text mb-3 fs-2"></i>
+              <p class="opacity-75 mb-3" data-i18n="t2">
+                Exceptional service and professional barbers. The vibe is
+                amazing!
+              </p>
+              <h6 class="fw-bold accent-text">James Wilson</h6>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testi-card">
+              <i class="fas fa-quote-left accent-text mb-3 fs-2"></i>
+              <p class="opacity-75 mb-3" data-i18n="t3">
+                باقة الـ VIP لديهم هي الأفضل، خرجت وأنا أشعر بالانتعاش والرضا.
+              </p>
+              <h6 class="fw-bold accent-text">سلطان محمد</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-5 text-center">
+      <div class="container">
+        <h4 class="navbar-brand mb-3">
+          <span class="accent-text">ELITE</span> CUT
+        </h4>
+        <p class="small opacity-50 mb-0" data-i18n="footer_copy">
+          © 2026 Elite Cut Barber Shop | All Rights Reserved
+        </p>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/972599137164" class="wa-float" target="_blank"
+      ><i class="fab fa-whatsapp"></i
+    ></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const resources = {
+        ar: {
+          translation: {
+            tagline: "تأسس في 2026",
+            hero_title: "أكثر من مجرد حلاقة، <br>إنها فن وتجربة.",
+            hero_desc:
+              "استمتع بتجربة العناية الشخصية الفاخرة على يد خبراء الحلاقة في أجواء تمنحك الراحة التي تستحقها.",
+            form_title: "احجز مقعدك الآن",
+            label_name: "الاسم",
+            name_placeholder: "ادخل اسمك الكامل",
+            label_phone: "رقم الجوال",
+            label_service: "الخدمة",
+            label_date: "الموعد",
+            btn_confirm: "تأكيد الموعد عبر واتساب",
+            feat_title: "خدماتنا النخبوية",
+            f_1: "قصات عصرية",
+            f_2: "تنظيف بشرة",
+            f_3: "راحة تامة",
+            f_4: "ضيافة فاخرة",
+            s1: "حلاقة شعر ملكية",
+            s2: "تهذيب ورسم لحية",
+            s3: "عناية بالبشرة",
+            s4: "باقة VIP الكاملة",
+            testi_title: "آراء زبائننا",
+            t1: "أفضل صالون حلاقة في المنطقة، اهتمام بالتفاصيل ونظافة لا تضاهى.",
+            t2: "Exceptional service and professional barbers. The vibe is amazing!",
+            t3: "باقة الـ VIP لديهم هي الأفضل، خرجت وأنا أشعر بالانتعاش والرضا.",
+            footer_copy: "© 2026 جميع الحقوق محفوظة لصالون إيليت كت",
+            dir: "rtl",
+          },
+        },
+        en: {
+          translation: {
+            tagline: "ESTABLISHED 2026",
+            hero_title: "More Than A Haircut, <br>It's An Art Form.",
+            hero_desc:
+              "Experience luxury grooming by master barbers in an atmosphere designed for your ultimate comfort.",
+            form_title: "Book Your Chair",
+            label_name: "Name",
+            name_placeholder: "Your full name",
+            label_phone: "Phone",
+            label_service: "Service",
+            label_date: "Date & Time",
+            btn_confirm: "Confirm via WhatsApp",
+            feat_title: "Our Elite Services",
+            f_1: "Modern Cuts",
+            f_2: "Skin Care",
+            f_3: "Max Comfort",
+            f_4: "VIP Lounge",
+            s1: "Royal Haircut",
+            s2: "Beard Sculpting",
+            s3: "Skin Treatment",
+            s4: "Full VIP Package",
+            testi_title: "Client Reviews",
+            t1: "Best barber shop in town. Unmatched attention to detail and hygiene.",
+            t2: "Exceptional service and professional barbers. The vibe is amazing!",
+            t3: "The VIP package is the best, I left feeling refreshed and satisfied.",
+            footer_copy: "© 2026 Elite Cut Barber Shop | All Rights Reserved",
+            dir: "ltr",
+          },
+        },
+      };
+
+      i18next.init({ lng: "ar", resources }, function (err, t) {
+        updateContent();
+      });
+
+      function updateContent() {
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.getAttribute("data-i18n");
+          if (key.includes("[placeholder]")) {
+            element.placeholder = i18next.t(key.replace("[placeholder]", ""));
+          } else {
+            element.innerHTML = i18next.t(key);
+          }
+        });
+
+        const dir = i18next.t("dir");
+        document.getElementById("mainHtml").dir = dir;
+        document.getElementById("bootstrapRtl").href =
+          dir === "rtl"
+            ? "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+            : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css";
+
+        document.querySelectorAll(".lang-nav button").forEach((btn) => {
+          btn.classList.toggle("active", btn.id === `btn-${i18next.language}`);
+        });
+      }
+
+      function changeLanguage(lng) {
+        i18next.changeLanguage(lng, updateContent);
+      }
+
+      function sendToWhatsApp() {
+        const name = document.getElementById("u_name").value;
+        const phone = document.getElementById("u_phone").value;
+        const service = document.getElementById("u_service").value;
+        const date = document.getElementById("u_date").value;
+
+        if (!name || !phone || !date) {
+          alert(
+            i18next.language === "ar"
+              ? "يرجى ملء كافة البيانات"
+              : "Please fill all fields",
+          );
+          return;
+        }
+
+        const msg = `New Appointment Request:\n--------------------\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDate/Time: ${date}`;
+        window.open(
+          `https://wa.me/972599137164?text=${encodeURIComponent(msg)}`,
+          "_blank",
+        );
+      }
+
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("mainNav")
+          .classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>
